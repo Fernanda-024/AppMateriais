@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MateriaisLab — Calculadora e verificador de propriedades mecânicas no SI (Tensão Normal, Deformação, Lei de Hooke, Módulo de Young, Coeficiente de Poisson e Projeto Integrado)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='26' fill='white'%3E%CF%83%CE%B5%3C/text%3E%3C/svg%3E" />
+  <title>MateriaisLab — Ciência e Tecnologia dos Materiais (SI)</title>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">σ·ε</div>
+        <div>
+          <h1>MateriaisLab — Mecânica dos Materiais</h1>
+          <p>Resolução prática de propriedades mecânicas e dimensionamento no Sistema Internacional (SI)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="si-pill">Base SI: N · m · Pa</span>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="printReportBtn">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Módulos de Cálculo">
+    <div class="nav-inner" id="navTabs"></div>
+  </nav>
+
+  <main class="main-container">
+    <div class="module-intro">
+      <div>
+        <h2 id="moduleTitle">Módulo</h2>
+        <p id="moduleSubtitle"></p>
+      </div>
+      <div class="formula-chip" id="moduleFormula"></div>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="card" id="formPanel">
+        <div class="card-title">Parâmetros de Entrada</div>
+        <div id="formContainer"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="calculateBtn">Calcular Resultados</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Restaurar</button>
+        </div>
+      </section>
+
+      <section id="resultsPanel" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MateriaisLab · Tensão Normal, Deformação Específica, Lei de Hooke, Módulo de Young, Poisson &amp; Projeto</span>
+    <span>Regime elástico linear isotrópico · Conversões automáticas no SI</span>
+  </footer>
+
+  <script src="./src/engine/units.js"></script>
+  <script src="./src/engine/materials.js"></script>
+  <script src="./src/engine/mechanics.js"></script>
+  <script src="./src/ui/charts.js"></script>
+  <script src="./src/ui/app.js"></script>
+</body>
+</html>
